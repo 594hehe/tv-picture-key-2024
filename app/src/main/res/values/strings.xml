@@ -3,7 +3,7 @@
     <string name="app_name">TV 画质快捷键</string>
     <string name="service_label">TV 画质快捷键</string>
     <string name="service_summary">按遥控器输入源键，直接打开画质设置</string>
-    <string name="service_description">拦截遥控器上的输入源按键（KEYCODE_GRAVE），改为弹出小米电视的画质设置面板。启用后，按输入源键不会再触发系统自带的输入源提示，也不会把按键传给当前应用。</string>
+    <string name="service_description">拦截遥控器上的输入源按键（小米遥控器厂商键值 317，内核扫描码 KEY_GRAVE），改为弹出小米电视的画质设置面板。启用后，按输入源键不会再切换 HDMI 输入源，也不会把按键传给当前应用。</string>
 
     <string name="status_enabled">● 无障碍服务已开启</string>
     <string name="status_disabled">● 无障碍服务未开启</string>
