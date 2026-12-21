@@ -8,9 +8,12 @@
     <string name="status_enabled">● 无障碍服务已开启</string>
     <string name="status_disabled">● 无障碍服务未开启</string>
     <string name="main_description">把遥控器上的「输入源」键改成「画质设置」键：\n在 HDMI 界面或任意 App 内按下，都会直接弹出电视的画质设置面板，不会变成 App 的菜单键。</string>
-    <string name="main_hint">首次使用请点「打开无障碍设置」，在 设置 → 无障碍 中找到「TV 画质快捷键」并启用。\n仅在小米电视（MiTV）系统上有效，依赖系统广播 com.xiaomi.mitv.settings.DISPLAY_SETTINGS_POPUP。</string>
+    <string name="main_hint">首次使用请点「打开无障碍设置」启用，或按 README 用 adb 授予 WRITE_SECURE_SETTINGS 后由本应用自动开启。\n「桌面按键保护」开启时，在小米桌面下会暂停按键拦截，避免桌面方向键连跳；此时桌面上的输入源键恢复系统原生功能。\n仅在小米电视（MiTV）系统上有效，依赖系统广播 com.xiaomi.mitv.settings.DISPLAY_SETTINGS_POPUP。</string>
 
     <string name="btn_open_accessibility">打开无障碍设置</string>
+    <string name="btn_launcher_protect_on">桌面按键保护：已开启</string>
+    <string name="btn_launcher_protect_off">桌面按键保护：已关闭</string>
     <string name="btn_test_show">测试：打开画质设置</string>
     <string name="btn_test_dismiss">测试：关闭画质弹窗</string>
+    <string name="toast_auto_enabled">已自动重新开启无障碍服务</string>
 </resources>
