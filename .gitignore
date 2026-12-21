@@ -1,0 +1,14 @@
+# build output
+build/
+dist/
+.keystore/
+*.apk
+*.idsig
+
+# IDE / OS
+.idea/
+*.iml
+.gradle/
+local.properties
+.DS_Store
+Thumbs.db

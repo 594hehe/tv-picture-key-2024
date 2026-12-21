@@ -1,0 +1,65 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- background -->
+    <path
+        android:fillColor="#0F1B26"
+        android:pathData="M0,0 L320,0 L320,180 L0,180 Z" />
+    <path
+        android:fillColor="#16324A"
+        android:pathData="M0,0 L320,0 L320,64 Q160,120 0,64 Z" />
+    <!-- TV screen -->
+    <path
+        android:fillColor="#2B6CB0"
+        android:pathData="M52,44 L208,44 Q218,44 218,54 L218,120 Q218,130 208,130 L52,130 Q42,130 42,120 L42,54 Q42,44 52,44 Z" />
+    <!-- sliders -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,62 L138,62 L138,68 L64,68 Z" />
+    <path
+        android:fillColor="#BFE0FF"
+        android:pathData="M150,59 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M100,84 L174,84 L174,90 L100,90 Z" />
+    <path
+        android:fillColor="#BFE0FF"
+        android:pathData="M90,81 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,106 L128,106 L128,112 L64,112 Z" />
+    <path
+        android:fillColor="#BFE0FF"
+        android:pathData="M140,103 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <!-- stand -->
+    <path
+        android:fillColor="#2B6CB0"
+        android:pathData="M112,130 L148,130 L148,142 L112,142 Z" />
+    <path
+        android:fillColor="#2B6CB0"
+        android:pathData="M92,142 L168,142 Q176,142 176,148 L176,152 L84,152 L84,148 Q84,142 92,142 Z" />
+    <!-- remote -->
+    <path
+        android:fillColor="#1F2A33"
+        android:pathData="M254,30 L286,30 Q294,30 294,38 L294,142 Q294,150 286,150 L254,150 Q246,150 246,142 L246,38 Q246,30 254,30 Z" />
+    <path
+        android:fillColor="#2B6CB0"
+        android:pathData="M270,52 m-14,0 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M262,48 L278,48 L278,52 L262,52 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M262,56 L274,56 L274,60 L262,60 Z" />
+    <path
+        android:fillColor="#8CC4FF"
+        android:pathData="M270,84 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
+    <path
+        android:fillColor="#44586B"
+        android:pathData="M260,104 L280,104 L280,110 L260,110 Z" />
+    <path
+        android:fillColor="#44586B"
+        android:pathData="M260,120 L280,120 L280,126 L260,126 Z" />
+</vector>
