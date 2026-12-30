@@ -13,13 +13,11 @@ import android.view.accessibility.AccessibilityWindowInfo;
 import java.util.List;
 
 /**
- * Intercepts the remote's input-source key before it reaches the foreground app / system TV
+ * Intercepts the remote's voice key (KEY_F5) before it reaches the foreground app / system
  * handler, consumes it, and asks the Xiaomi TV settings app to show its picture settings popup
  * instead.
  *
- * On MiTV remotes (Bluetooth remote, vendor 2717 / product 32b8) the input-source button
- * arrives as vendor keycode 317 (kernel scancode 41, KEY_GRAVE). {@link KeyEvent#KEYCODE_GRAVE}
- * is kept as a fallback for remotes / IR receivers that map it to the standard keycode.
+ * On the tested MiTV remote, the voice button arrives as KEYCODE_F5 (135).
  *
  * The popup is opened with the system broadcast
  * {@code com.xiaomi.mitv.settings.DISPLAY_SETTINGS_POPUP}, which is handled by
@@ -30,7 +28,7 @@ import java.util.List;
  * the service does not consume. On the MiTV launcher the key-up of the re-injected key is
  * processed ~300 ms late, so the system key-repeat fires 1-3 extra D-pad events and the
  * launcher moves focus multiple times per press. To avoid that, key filtering is temporarily
- * disabled while the MiTV launcher is in the foreground (the input-source key then behaves
+ * disabled while the MiTV launcher is in the foreground (the voice key then behaves
  * natively there) and re-enabled as soon as another app or HDMI input is in front.
  */
 public class PictureAccessibilityService extends AccessibilityService {
@@ -49,10 +47,19 @@ public class PictureAccessibilityService extends AccessibilityService {
     public static final String PREFS_NAME = "settings";
     public static final String PREF_LAUNCHER_PROTECT = "launcher_protect";
 
-    /** Vendor keycode emitted by the MiTV Bluetooth remote's input-source button. */
-    public static final int TRIGGER_KEYCODE_VENDOR = 317;
-    /** Fallback for remotes that report the standard KEYCODE_GRAVE. */
-    public static final int TRIGGER_KEYCODE_STANDARD = KeyEvent.KEYCODE_GRAVE;
+    /**
+     * 语音键：实测 getevent 输出为 KEY_F5，
+     * 对应 Android KeyEvent.KEYCODE_F5，数值 135。
+     */
+    public static final int TRIGGER_KEYCODE_VOICE = KeyEvent.KEYCODE_F5;
+
+    /*
+     * 如果以后还想保留输入源键作为备用触发键，可以取消下面两行注释，
+     * 并在 isTriggerKey() 里一起判断：
+     *
+     * public static final int TRIGGER_KEYCODE_VENDOR = 317;
+     * public static final int TRIGGER_KEYCODE_STANDARD = KeyEvent.KEYCODE_GRAVE;
+     */
 
     @Override
     protected void onServiceConnected() {
@@ -78,18 +85,25 @@ public class PictureAccessibilityService extends AccessibilityService {
         if (!isTriggerKey(keyCode)) {
             return false;
         }
+
         // Trigger once on the initial key-down, ignore auto-repeat.
         if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
-            Log.i(TAG, "Trigger key keyCode=" + keyCode + " scanCode=" + event.getScanCode()
+            Log.i(TAG, "Trigger key keyCode=" + keyCode
+                    + " scanCode=" + event.getScanCode()
                     + " deviceId=" + event.getDeviceId());
             showPictureSettings();
         }
-        // Consume both DOWN and UP so the native "switch input source" action never fires.
+
+        // Consume both DOWN and UP so the native voice-assistant action never fires.
         return true;
     }
 
     private static boolean isTriggerKey(int keyCode) {
-        return keyCode == TRIGGER_KEYCODE_VENDOR || keyCode == TRIGGER_KEYCODE_STANDARD;
+        return keyCode == TRIGGER_KEYCODE_VOICE;
+        // 如需同时保留输入源键备用，可改成：
+        // return keyCode == TRIGGER_KEYCODE_VOICE
+        //         || keyCode == TRIGGER_KEYCODE_VENDOR
+        //         || keyCode == TRIGGER_KEYCODE_STANDARD;
     }
 
     private void applyFilterForPackage(String packageName) {
@@ -104,17 +118,21 @@ public class PictureAccessibilityService extends AccessibilityService {
         if (info == null) {
             return;
         }
+
         boolean currentlyEnabled =
                 (info.flags & AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS) != 0;
+
         if (currentlyEnabled == enabled) {
             return;
         }
+
         int flags = info.flags;
         if (enabled) {
             flags |= AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS;
         } else {
             flags &= ~AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS;
         }
+
         info.flags = flags;
         setServiceInfo(info);
         Log.i(TAG, "Key filter " + (enabled ? "enabled" : "disabled (launcher protection)"));
