@@ -25,6 +25,10 @@ jobs:
       - name: Add build-tools to PATH
         run: echo "$ANDROID_HOME/build-tools/34.0.0" >> "$GITHUB_PATH"
 
+      # 核心修复：让构建脚本能找到 SDK
+      - name: Export ANDROID_SDK for build script
+        run: echo "ANDROID_SDK=$ANDROID_HOME" >> $GITHUB_ENV
+
       - name: Make build script executable
         run: chmod +x ./scripts/build-apk.sh
 
